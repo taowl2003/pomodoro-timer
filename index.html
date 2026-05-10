@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">POMODORO</p>
+          <h1 class="title">番茄钟</h1>
+        </div>
+        <div class="phase-pill" id="phaseLabel">专注时间</div>
+      </div>
+
+      <div class="timer-shell">
+        <div class="progress-ring" id="progressRing">
+          <div class="progress-ring-inner">
+            <h2 class="time" id="timeDisplay">25:00</h2>
+            <p class="session" id="sessionInfo">已完成 0 个番茄</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-presets">
+        <button class="preset active" data-work="25" data-short-break="5" data-long-break="15" data-long-break-every="4">经典</button>
+        <button class="preset" data-work="50" data-short-break="10" data-long-break="20" data-long-break-every="3">深度</button>
+        <button class="preset" data-work="15" data-short-break="3" data-long-break="10" data-long-break-every="4">轻量</button>
+      </div>
+
+      <div class="controls">
+        <button id="startPauseBtn" class="primary">开始</button>
+        <button id="resetBtn">重置</button>
+      </div>
+
+      <section class="stats">
+        <article>
+          <span class="stats-label">当前阶段</span>
+          <strong id="phaseHint">保持专注</strong>
+        </article>
+        <article>
+          <span class="stats-label">下一次长休息</span>
+          <strong id="longBreakHint">还需 4 轮</strong>
+        </article>
+      </section>
+
+      <section class="settings">
+        <label>
+          <span>专注（分钟）</span>
+          <input id="workInput" type="number" min="1" max="120" value="25" />
+        </label>
+        <label>
+          <span>短休息（分钟）</span>
+          <input id="shortBreakInput" type="number" min="1" max="60" value="5" />
+        </label>
+        <label>
+          <span>长休息（分钟）</span>
+          <input id="longBreakInput" type="number" min="1" max="90" value="15" />
+        </label>
+        <label>
+          <span>几轮后长休息</span>
+          <input id="longBreakEveryInput" type="number" min="2" max="10" value="4" />
+        </label>
+      </section>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
